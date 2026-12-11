@@ -2,3 +2,8 @@
 allowBuilds:
   "@firebase/util": false
   protobufjs: false
+
+# firebase-admin pulls faye-websocket with websocket-driver below 0.8.1 (GHSA-7487-9gcw-9w8w and others).
+# Remove when firebase depends on the patched release itself.
+overrides:
+  "websocket-driver@<0.8.1": ^0.8.3
